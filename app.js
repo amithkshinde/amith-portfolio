@@ -102,11 +102,9 @@ const CH=[['2019','Electronics first','I studied electronics engineering at BNMI
 ['2025 to 2026','Hard to photograph','Then an army convoy, and a factory\'s five tools. No pretty app store pictures. Just people who can\'t afford bad design.',pol(4,6,3,'army-cabin')+pol(34,42,-4,'factory-finance')],
 ['2026','Then I built one myself','I kept forgetting things after calls. I\'m a designer, not a developer, but with Claude Code I built Meeting Agent in under a week. People at my office use it now.',pol(4,6,-4,'ma-ch1')+pol(34,42,4,'ma-ch2'),'<a class="go" href="#case-agent"><span>See how I built it <i class="up" aria-hidden="true">↗</i></span></a>']];
 // said about me: word for word from LinkedIn, trimmed with …
-const SAYS=[['Clients and a manager',[
+const SAYS=[['A manager and a client',[
 ["He goes above and beyond to ensure that clients' needs are met and exceeded, no matter how challenging they are.",'Bishwajeet Urma','User Experience Lead<br>Managed Amith directly'],
-["What I appreciated most was Amith's ability to dive deep, iterate quickly and keep the end-user in mind throughout.",'Varsha Venkatasubramanian','Assistant Professor, Atria University<br>Client'],
-['Amith was able to provide options instead of just one answer. … I enjoyed working with Amith and would gladly work with him again.','Joel Louzado','Client'],
-['… creating designs that are both aesthetically pleasing and highly functional.','Queenie Wei','Product Manager, SLR Consulting<br>Client']]],
+["What I appreciated most was Amith's ability to dive deep, iterate quickly and keep the end-user in mind throughout.",'Varsha Venkatasubramanian','Assistant Professor, Atria University<br>Client']]],
 ['Designers',[
 ['Amith made sure we understood what we were solving and why, rather than simply passing requirements down to the designers.','Rishikesh Nangare','Designer<br>Reported to Amith'],
 ['… a smart and thoughtful approach to problem-solving, and a genuine curiosity for exploring and experimenting with AI tools.','Geeta Dhiman','Product Designer'],
