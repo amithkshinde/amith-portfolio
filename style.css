@@ -310,3 +310,5 @@ article:has(.cov:hover) .go span{color:var(--gold)}
 .asks{margin-top:34px;border-top:1px solid var(--line);padding-top:20px}.asks h3{font-size:22px;margin:0 0 16px}.asks ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}.asks li{font:400 clamp(19px,2vw,24px)/1 var(--serif);padding:14px 20px;background:var(--bg3);border-radius:8px}
 @container (max-width:430px){.cov.f-engine .bd{font-size:20px;padding:9px 12px 8px}.cov.f-engine .bd small{font-size:12px;margin-top:4px}.cov.f-engine .pl{font-size:12px;line-height:25px;padding:0 10px}}
 @container (max-width:335px){.cov.f-engine .pl{left:auto;right:5%;bottom:auto;top:4%;font-size:12px;line-height:24px}}
+
+@media(min-width:761px){.dp.wd{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:36px;grid-template-rows:1fr auto auto 1fr}.dp.wd img{grid-row:1/-1;margin:0}.dp.wd h3{grid-area:2/2}.dp.wd p{grid-area:3/2}}
