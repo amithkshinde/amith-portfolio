@@ -123,7 +123,7 @@ const SKILLS=[['AI','AI product design, human-in-the-loop AI, AI-assisted protot
 const CERTS=[['Certified Usability Analyst','Human Factors International','Dec 2025'],['AI in UX Design','LinkedIn Learning','Jun 2025'],['Design Thinking Co-Creator','IBM','Feb 2024'],['Design Thinking Practitioner','IBM','Dec 2023'],['Google UX Design Specialization','Coursera','Apr 2022']];
 const job=([t,w,d,n,l,k])=>{k=k&&!P[k].soon?k:'';const a=k?`a href="#case-${k}"`:'div';return `<li><${a} class="jb"><div><h3>${t}${k?' <i aria-hidden="true">↗</i>':''}</h3><small>${w}</small></div><p>${d}</p><div class="rn">${n?`<b>${n}</b><small>${l}</small>`:''}</div></${k?'a':'div'}></li>`};
 $('#v-resume').innerHTML=`<div class="rz"><div class="rh"><div><h1>Amith K Shinde</h1><p class="ro">Product Designer</p><p class="su">I design AI products, and build with AI. 4 years of work, from the first interview to the final screen, for teachers, students, factory teams and army drivers.</p></div>
-<dl><div><dt>Based in</dt><dd>Bengaluru, India</dd></div><div><dt>Email</dt><dd><a class="lk" href="mailto:${MAIL}">${MAIL}</a></dd></div><div><dt>LinkedIn</dt><dd><a class="lk" href="${LI}">amith-shinde</a></dd></div><div><dt>GitHub</dt><dd><a class="lk" href="${GH}">amithkshinde</a></dd></div>${CV?`<div><dt>PDF</dt><dd><a class="lk" href="${CV}">Open the resume ↗</a></dd></div>`:''}</dl></div>
+<dl><div><dt>Based in</dt><dd>Bengaluru, India</dd></div><div><dt>Email</dt><dd><a class="lk" href="mailto:${MAIL}">${MAIL}</a></dd></div><div><dt>Phone</dt><dd><a class="lk" href="tel:${TEL}">${TELS}</a></dd></div><div><dt>LinkedIn</dt><dd><a class="lk" href="${LI}">amith-shinde</a></dd></div><div><dt>GitHub</dt><dd><a class="lk" href="${GH}">amithkshinde</a></dd></div>${CV?`<div><dt>PDF</dt><dd><a class="lk" href="${CV}">Open the resume ↗</a></dd></div>`:''}</dl></div>
 <section><h2>Experience</h2><div><div class="em"><img src="img/l-twistopen.png" width="164" height="42" alt="Twist Open"><div><b>UX Designer</b><span>Bengaluru</span></div><time>May 2022 – Present</time></div><ul>${JOBS.map(job).join('')}</ul></div></section>
 <section><h2>Projects</h2><div><p class="nt">Made by me, built with Claude AI.</p><ul class="md">${MADE.map(([t,d,u,l])=>`<li><h3>${t}</h3><p>${d}</p><a class="lk" href="${u}" aria-label="${l}: ${t}">${l} ↗</a></li>`).join('')}</ul></div></section>
 <section><h2>Skills</h2><dl class="sk">${SKILLS.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></section>
@@ -132,7 +132,7 @@ $('#v-resume').innerHTML=`<div class="rz"><div class="rh"><div><h1>Amith K Shind
 
 // shared
 $('.cta .bs').innerHTML=`<a href="mailto:${MAIL}">Email me</a><a href="#work">See all work</a><a href="#resume">See resume</a>`;
-$('footer nav').innerHTML=`<a href="${LI}">LinkedIn</a><a href="${GH}">GitHub</a><a href="mailto:${MAIL}">Email</a>`;
+$('footer nav').innerHTML=`<a href="${LI}">LinkedIn</a><a href="${GH}">GitHub</a><a href="mailto:${MAIL}">Email</a><a href="tel:${TEL}">Call</a>`;
 const clock=()=>$('#clock').textContent='Bengaluru, '+new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'});clock();setInterval(clock,20000);
 
 // case studies

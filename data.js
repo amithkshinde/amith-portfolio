@@ -1,4 +1,4 @@
-const MAIL='amithk.shinde@gmail.com',LI='https://www.linkedin.com/in/amith-shinde',GH='https://github.com/amithkshinde',CV='';
+const MAIL='amithk.shinde@gmail.com',TEL='+919483897937',TELS='+91 94838 97937',LI='https://www.linkedin.com/in/amith-shinde',GH='https://github.com/amithkshinde',CV='';
 const CITY=(()=>{let s='',x=6;const h=[96,132,78,150,110,88,140,102,124,84,146,98,118,136,90];h.forEach((v,i)=>{const w=20,hot=i===6;s+=`<rect x="${x}" y="${190-v}" width="${w}" height="${v}" fill="${hot?'#c9982a':'#2d2118'}"/>`;for(let r=0;r<Math.floor(v/15)-1;r++)for(let c=0;c<2;c++)s+=`<rect x="${x+4+c*8}" y="${198-v+r*15}" width="4" height="7" fill="${hot?'#14110a':(i*7+r*3+c*5)%4?'#4a382a':'#e8c779'}"/>`;x+=26});return `<svg class="city" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${s}</svg>`})();
 const P={
 course:{t:'AI Course Builder',ai:'Built around AI',g:'g1',img:'course-studio',alt:'A teacher asks for a question paper, AI writes it from their own material, and the teacher makes it tougher before saving',
