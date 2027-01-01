@@ -103,7 +103,8 @@ const CH=[['2019','Electronics first','I studied electronics engineering at BNMI
 ['2026','Then I built one myself','I kept forgetting things after calls. I\'m a designer, not a developer, but with Claude Code I built Meeting Agent in under a week. People at my office use it now.',pol(4,6,-4,'ma-ch1')+pol(34,42,4,'ma-ch2'),'<a class="go" href="#case-agent"><span>See how I built it <i class="up" aria-hidden="true">↗</i></span></a>']];
 // said about me: word for word from LinkedIn, trimmed with …
 const TO='<br>Worked together at Twist Open';
-const SAYS=[['',[
+const SAYS=[['Clients',[
+['Amith is very talented … can easily capture the functional expectations and brings multiple UX and related UI prototypes to the table …','Krishna Sumanth Yarlagadda','Senior Product Manager, Siemens'],
 ["What I appreciated most was Amith's ability to dive deep, iterate quickly and keep the end-user in mind throughout.",'Varsha Venkatasubramanian','Assistant Professor, Atria University'],
 ['Amith was able to provide options instead of just one answer. … I enjoyed working with Amith and would gladly work with him again.','Joel Louzado','Client, SLR Sustain'],
 ['… he frequently introduces fresh, creative concepts that challenge conventional approaches and elevate the overall quality of our designs.','Queenie Wei','Product Manager, SLR Consulting']]],
@@ -119,8 +120,7 @@ const SAYS=[['',[
 ['He has a unique ability to break down complex design challenges and provide clarity …','Anushka Sahore','User Experience Designer'+TO],
 ['One of the things that truly stands out about him is his willingness to support others …','Aarthi Subramanian','UX Designer'+TO]]]];
 $('#v-story').innerHTML=`<section class="top"><div><p class="n">The longer version</p><h1>How I got here</h1><p>Seven short chapters, from circuits to AI.</p></div><img class="me" src="img/amith.jpg" width="1122" height="1402" alt="Amith, smiling, in glasses and a white shirt"></section>${CH.map((c,i)=>`<section class="ch ${i%3===2?'lt':''}"><div class="pic ${c[5]||''}">${c[3]}</div><div><span class="n">Chapter ${i+1}, ${c[0]}</span><h2>${c[1]}</h2><p>${c[2]}</p>${c[4]?(c[4][0]==='<'?c[4]:`<p>${c[4]}</p>`):''}</div></section>`).join('')}
-<section class="ch say1"><div><span class="n">Don't take my word for it</span><h2>From people who've worked with me</h2></div><div><h3>Clients</h3><figure><blockquote class="full">“Amith is very talented … can easily capture the functional expectations and brings multiple UX and related UI prototypes to the table … understanding the whole functionality expected, not just making a design.”</blockquote><figcaption><b>Krishna Sumanth Yarlagadda</b>Senior Product Manager, Siemens<br>Client, 2023</figcaption></figure></div></section>
-<section class="says">${SAYS.map(([h,l])=>`${h&&`<h3>${h}</h3>`}<div class="sg${l.length===3?" three":""}">${l.map(q=>`<figure><blockquote>“${q[0]}”</blockquote><figcaption><b>${q[1]}</b>${q[2]}</figcaption></figure>`).join('')}</div>`).join('')}</section>`;
+<section class="says"><span class="n">Don't take my word for it</span><h2>From people who've worked with me</h2>${SAYS.map(([h,l])=>`<h3>${h}</h3><div class="sg">${l.map(q=>`<figure><blockquote>“${q[0]}”</blockquote><figcaption><b>${q[1]}</b>${q[2]}</figcaption></figure>`).join('')}</div>`).join('')}</section>`;
 
 // resume
 const JOBS=[
