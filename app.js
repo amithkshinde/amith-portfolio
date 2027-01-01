@@ -120,7 +120,7 @@ const SAYS=[['Clients',[
 ['He has a unique ability to break down complex design challenges and provide clarity …','Anushka Sahore','User Experience Designer'+TO],
 ['One of the things that truly stands out about him is his willingness to support others …','Aarthi Subramanian','UX Designer'+TO]]]];
 $('#v-story').innerHTML=`<section class="top"><div><p class="n">The longer version</p><h1>How I got here</h1><p>Seven short chapters, from circuits to AI.</p></div><img class="me" src="img/amith.jpg" width="1122" height="1402" alt="Amith, smiling, in glasses and a white shirt"></section>${CH.map((c,i)=>`<section class="ch ${i%3===2?'lt':''}"><div class="pic ${c[5]||''}">${c[3]}</div><div><span class="n">Chapter ${i+1}, ${c[0]}</span><h2>${c[1]}</h2><p>${c[2]}</p>${c[4]?(c[4][0]==='<'?c[4]:`<p>${c[4]}</p>`):''}</div></section>`).join('')}
-<section class="says"><span class="n">Don't take my word for it</span><h2>From people who've worked with me</h2>${SAYS.map(([h,l])=>`<h3>${h}</h3><div class="sg">${l.map(q=>`<figure><blockquote>“${q[0]}”</blockquote><figcaption><b>${q[1]}</b>${q[2]}</figcaption></figure>`).join('')}</div>`).join('')}<a class="go" href="https://www.linkedin.com/in/amith-shinde/details/recommendations/" target="_blank" rel="noopener"><span>Read them in full on LinkedIn <i class="up" aria-hidden="true">↗</i></span></a></section>`;
+<section class="says"><span class="n">Don't take my word for it</span><h2>From people who've worked with me</h2>${SAYS.map(([h,l])=>`<h3>${h}</h3><div class="sg">${l.map(q=>`<figure><blockquote>“${q[0]}”</blockquote><figcaption><b>${q[1]}</b>${q[2]}</figcaption></figure>`).join('')}</div>`).join('')}</section>`;
 
 // resume
 const JOBS=[

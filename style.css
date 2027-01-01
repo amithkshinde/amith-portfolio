@@ -289,4 +289,4 @@ article:has(.cov:hover) .go span{color:var(--gold)}
 @media(max-width:760px){.says{padding-block:60px}.says .sg{display:block}.says figure{padding:22px 0 26px;gap:14px}.says blockquote{font-size:19px}}
 .says .sg+h3{margin-top:64px}@media(max-width:760px){.says .sg+h3{margin-top:40px}}
 .says h2{font-size:clamp(34px,4.4vw,58px);margin:12px 0 56px}@media(max-width:760px){.says h2{margin-bottom:40px}}
-.says .go{margin-top:8px}
+.cta{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px clamp(32px,6vw,96px);text-align:left}.cta h2{margin:0;max-width:15ch}.cta small{justify-content:flex-start}@media(max-width:760px){.cta{grid-template-columns:1fr}.cta h2{max-width:none}.cta .bs{text-align:center}}
