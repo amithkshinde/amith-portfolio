@@ -107,7 +107,7 @@ $('#v-story').innerHTML=`<section class="top"><div><p class="n">The longer versi
 const JOBS=[
 ['AI Course Builder','Atria University, 2025','Sole designer of an AI tool that drafts courses, lesson plans and question papers from a teacher\'s own material. User research, design, 5+ usability sessions and developer handover.','Almost 40%','faster to make a course, teachers report','course'],
 ['Design Engine','Twist Open, 2026, in progress','A work-in-progress concept. AI makes new screens from a client’s own design system. Built with Claude AI.','45 of 45','test mistakes caught','engine'],
-['VTU Career Platform','VTU, 2024 to 2025','Sole designer under a UX lead. Turned 50+ interviews into three portals, for students, colleges and companies.','100,000+','students reached','vtu'],
+['VTU Career Platform','VTU, 2024 to 2025','The university’s first career platform. I interviewed 50+ students, then designed their side from scratch, under a UX lead.','100,000+','students reached','vtu'],
 ['Factory Software','Avantel, 2026','Led a team of three. Reworked five modules so daily tasks are easy to reach. The finance module is in use, the rest is being built.','Almost 20%','faster finance work, users report'],
 ['Army Convoy Display','Avantel, 2025 to 2026','Led one designer. Designed from scratch for a moving vehicle, with bigger buttons for gloved hands.','30+','screens from zero'],
 ['SLR Sustain','SLR Consulting','Took over the design mid-project. Led one designer through changing requirements, all the way to engineering handoff.'],
