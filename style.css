@@ -307,3 +307,5 @@ article:has(.cov:hover) .go span{color:var(--gold)}
 .stq+p:not(.nt){margin-top:28px}
 .cov.f-engine .rw{top:4%}.shot .cov.f-engine .rw{top:13%}.cov.f-engine .bd{left:auto;right:5%;bottom:2.5%}.cov.f-engine .pl{top:auto;right:auto;left:5%;bottom:8%}
 .chd .wip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:30px 0 0;color:var(--fg2);font-size:16px}.chd .wip b{background:var(--amber);color:#14110a;font-weight:600;font-size:14px;line-height:32px;padding:0 14px;border-radius:99px}
+@container (max-width:430px){.cov.f-engine .bd{font-size:20px;padding:9px 12px 8px}.cov.f-engine .bd small{font-size:12px;margin-top:4px}.cov.f-engine .pl{font-size:12px;line-height:25px;padding:0 10px}}
+@container (max-width:335px){.cov.f-engine .pl{left:auto;right:5%;bottom:auto;top:4%;font-size:12px;line-height:24px}}
