@@ -187,10 +187,12 @@ const count=el=>{const [n,s='']=el.dataset.c.split('|'),N=+n;if(still||el.done)r
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.dataset.c?count(e.target):e.target.classList.add('in')}),{threshold:.2});
 const watch=()=>$$('.view.on .rv:not(.in),.view.on [data-c]').forEach(e=>io.observe(e));
 
-// visits: Vercel Web Analytics, one page view per screen, on the live site only
-const LV=location.hostname==='amith-portfolio-zeta.vercel.app';
-function seen(h){if(!LV)return;(window.va=window.va||function(...a){(window.vaq=window.vaq||[]).push(a)})('pageview',{path:h==='home'?'/':'/'+h})}
-if(LV){const s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';s.dataset.disableAutoTrack='1';document.head.append(s)}
+// visits: Vercel Web Analytics and Google Analytics, one page view per screen, on the live site only
+const LV=location.hostname==='amith-portfolio-zeta.vercel.app',GA='G-C67K01KL79';
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+function seen(h){if(!LV)return;const k=h.replace('case-','');gtag('event','page_view',{page_location:location.origin+(h==='home'?'/':'/'+h)+location.search,page_title:k===h?h[0].toUpperCase()+h.slice(1):'Case study: '+P[k].t});(window.va=window.va||function(...a){(window.vaq=window.vaq||[]).push(a)})('pageview',{path:h==='home'?'/':'/'+h})}
+if(LV){const s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';s.dataset.disableAutoTrack='1';document.head.append(s);
+const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.append(g);gtag('js',new Date());gtag('config',GA,{send_page_view:false,...(self!==top&&{cookie_flags:'SameSite=None;Secure'})})}
 // routes
 const views=['home','work','story','resume'];let cur='';
 function route(){let h=location.hash.slice(1);if(h==='top')return;const k=h.startsWith('case-')&&LIVE.includes(h.slice(5))?h.slice(5):'';if(!k&&!views.includes(h))h='home';if(h===cur)return;cur=h;seen(h);if(k)drawCase(k);else spy=[];
