@@ -305,3 +305,4 @@ article:has(.cov:hover) .go span{color:var(--gold)}
 .szb{margin-top:34px;border:1px solid var(--line);padding:26px clamp(20px,3vw,34px)}.szb h3{font-size:clamp(20px,2vw,26px);margin:0 0 20px}.szb div{display:grid;grid-template-columns:170px 1fr 84px;align-items:center;gap:16px;padding:9px 0;color:var(--fg2)}.szb i{height:22px;background:var(--fg3);opacity:.45}.szb .mag i{width:11.9%;background:var(--amber);opacity:1}.szb b{text-align:right;color:var(--fg);font-weight:600;white-space:nowrap}.szb p{margin:16px 0 0;color:var(--fg2)}
 @media(max-width:760px){.szb div{grid-template-columns:1fr auto;gap:8px 16px}.szb i{grid-column:1/-1;grid-row:2}}
 .stq+p:not(.nt){margin-top:28px}
+.cov.f-engine .rw{top:4%}.shot .cov.f-engine .rw{top:13%}.cov.f-engine .bd{left:auto;right:5%;bottom:2.5%}.cov.f-engine .pl{top:auto;right:auto;left:5%;bottom:8%}
