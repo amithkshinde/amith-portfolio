@@ -298,3 +298,4 @@ article:has(.cov:hover) .go span{color:var(--gold)}
 @media(max-width:760px){#quick .nte{font-size:12px;padding:6px 9px}}
 @media(max-height:480px){#quick .qb.num{grid-template-rows:minmax(0,1fr) auto 0 auto}#quick .num .qn{font-size:17vh}}
 #quick .job{padding:min(30px,8cqh)}#quick .job b{font-size:min(26px,10cqh);margin-bottom:min(20px,6cqh)}#quick .job span{height:min(14px,5cqh);margin-bottom:min(12px,4cqh)}#quick .job em{font-size:min(28px,10cqh);margin-top:min(30px,8cqh)}
+.src a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--fg);text-decoration:underline;text-underline-offset:4px}.nt.src{margin-top:12px}
