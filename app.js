@@ -106,7 +106,7 @@ $('#v-story').innerHTML=`<section class="top"><div><p class="n">The longer versi
 // resume
 const JOBS=[
 ['AI Course Builder','Atria University, 2025','Sole designer of an AI tool that drafts courses, lesson plans and question papers from a teacher\'s own material. User research, design, 5+ usability sessions and developer handover.','Almost 40%','faster to make a course, teachers report','course'],
-['Design Engine','Twist Open, 2026, ongoing','Designing and building a prototype where AI makes new screens from a client’s own design system. Built with Claude AI.','45 of 45','planted mistakes caught in tests','engine'],
+['Design Engine','Twist Open, 2026, ongoing','Designing and building a prototype where AI makes new screens from a client’s own design system. Built with Claude AI.','45 of 45','test mistakes caught','engine'],
 ['VTU Career Platform','VTU, 2024 to 2025','Sole designer under a UX lead. Turned 50+ interviews into three portals, for students, colleges and companies.','100,000+','students reached','vtu'],
 ['Factory Software','Avantel, 2026','Led a team of three. Reworked five modules so daily tasks are easy to reach. The finance module is in use, the rest is being built.','Almost 20%','faster finance work, users report'],
 ['Army Convoy Display','Avantel, 2025 to 2026','Led one designer. Designed from scratch for a moving vehicle, with bigger buttons for gloved hands.','30+','screens from zero'],
@@ -144,7 +144,7 @@ $('#v-case').innerHTML=`<div class="chd"><a class="bk" href="#work">← Work &nb
 <div class="body"><section id="s0"><h2>Quick look</h2><div class="sl" tabindex="0" aria-label="Quick look">${p.tl.map(t=>`<div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('')}</div><div class="slb"><span class="n">1 of ${p.tl.length}</span><div class="ar"><button aria-label="Previous">←</button><button aria-label="Next">→</button></div></div></section>
 <div class="shot">${film(k).replace(/^<a /,'<div ').replace(/a>$/,'div>').replace(/ href="[^"]*"/,'').replace(/aria-label="[^"]*"/,`role="img" aria-label="${p.alt}"`)}</div>
 ${p.s.map((s,j)=>`<section id="s${j+1}"><h2>${s[0]}</h2>${s[1]}</section>`).join('')}
-<section id="s${S.length-2}" class="res" style="padding-top:40px"><h2>The result</h2><b>${p.m[0]}</b><h3>${p.m[1]}</h3><p>${p.m[2]}</p></section>
+<section id="s${S.length-2}" class="res" style="padding-top:40px"><h2>The result</h2><b>${p.m[0]}</b><h3>${p.m[1]}</h3><p>${p.m[2]}</p>${p.m[3]||''}</section>
 <section id="s${S.length-1}"><h2>What I learned</h2>${cols(...p.l)}${tryit(p)}</section></div></div>
 <section class="nx"><div class="hd"><h2>Next case studies</h2><a class="go" href="#work"><span>See all <i class="up" aria-hidden="true">↗</i></span></a></div><div class="stag">${nx.map(x=>tile(x,ORDER.indexOf(x)+1)).join('')}</div></section>`;
 const v=$('#v-case');addFilms(v);slider($('.sl',v),$$('.slb button',v),n=>$('.slb .n',v).textContent=`${n+1} of ${p.tl.length}`);
