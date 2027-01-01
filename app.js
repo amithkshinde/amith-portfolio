@@ -102,21 +102,25 @@ const CH=[['2019','Electronics first','I studied electronics engineering at BNMI
 ['2025 to 2026','Hard to photograph','Then an army convoy, and a factory\'s five tools. No pretty app store pictures. Just people who can\'t afford bad design.',pol(4,6,3,'army-cabin')+pol(34,42,-4,'factory-finance')],
 ['2026','Then I built one myself','I kept forgetting things after calls. I\'m a designer, not a developer, but with Claude Code I built Meeting Agent in under a week. People at my office use it now.',pol(4,6,-4,'ma-ch1')+pol(34,42,4,'ma-ch2'),'<a class="go" href="#case-agent"><span>See how I built it <i class="up" aria-hidden="true">↗</i></span></a>']];
 // said about me: word for word from LinkedIn, trimmed with …
-const SAYS=[['Clients',[
+const TO='<br>Worked together at Twist Open';
+const SAYS=[['',[
 ["What I appreciated most was Amith's ability to dive deep, iterate quickly and keep the end-user in mind throughout.",'Varsha Venkatasubramanian','Assistant Professor, Atria University'],
 ['Amith was able to provide options instead of just one answer. … I enjoyed working with Amith and would gladly work with him again.','Joel Louzado','Client, SLR Sustain'],
 ['… he frequently introduces fresh, creative concepts that challenge conventional approaches and elevate the overall quality of our designs.','Queenie Wei','Product Manager, SLR Consulting']]],
-['Designers',[
-['… a smart and thoughtful approach to problem-solving, and a genuine curiosity for exploring and experimenting with AI tools.','Geeta Dhiman','Product Designer'],
-['Amith made sure we understood what we were solving and why, rather than simply passing requirements down to the designers.','Rishikesh Nangare','UX Designer. Reported to Amith'],
-['… he is always experimenting with AI tools to improve his workflow in practical ways.','Uma Devanalli','UX Designer'],
-['… he takes the time to understand users properly and uses those insights to guide his design decisions.','Jithin Madhavan','Senior Product Designer'],
-['He has a unique ability to break down complex design challenges and provide clarity …','Anushka Sahore','User Experience Designer'],
-['Amith consistently demonstrates a high level of discipline, ownership, and commitment in everything he takes on.','Pulkit Verma','UX and UI Designer'],
-['One of the things that truly stands out about him is his willingness to support others …','Aarthi Subramanian','UX Designer']]]];
+['Leads I worked under',[
+["He goes above and beyond to ensure that clients' needs are met and exceeded, no matter how challenging they are.",'Bishwajeet Urma','User Experience Lead'],
+['… he is always experimenting with AI tools to improve his workflow in practical ways.','Uma Devanalli','UX Designer']]],
+['Designers I led',[
+['Amith made sure we understood what we were solving and why, rather than simply passing requirements down to the designers.','Rishikesh Nangare','UX Designer'],
+['Amith consistently demonstrates a high level of discipline, ownership, and commitment in everything he takes on.','Pulkit Verma','UX and UI Designer']]],
+['Teammates and friends',[
+['… a smart and thoughtful approach to problem-solving, and a genuine curiosity for exploring and experimenting with AI tools.','Geeta Dhiman','Product Designer<br>Worked together on multiple projects'],
+['… he takes the time to understand users properly and uses those insights to guide his design decisions.','Jithin Madhavan','Senior Product Designer'+TO],
+['He has a unique ability to break down complex design challenges and provide clarity …','Anushka Sahore','User Experience Designer'+TO],
+['One of the things that truly stands out about him is his willingness to support others …','Aarthi Subramanian','UX Designer'+TO]]]];
 $('#v-story').innerHTML=`<section class="top"><div><p class="n">The longer version</p><h1>How I got here</h1><p>Seven short chapters, from circuits to AI.</p></div><img class="me" src="img/amith.jpg" width="1122" height="1402" alt="Amith, smiling, in glasses and a white shirt"></section>${CH.map((c,i)=>`<section class="ch ${i%3===2?'lt':''}"><div class="pic ${c[5]||''}">${c[3]}</div><div><span class="n">Chapter ${i+1}, ${c[0]}</span><h2>${c[1]}</h2><p>${c[2]}</p>${c[4]?(c[4][0]==='<'?c[4]:`<p>${c[4]}</p>`):''}</div></section>`).join('')}
-<section class="ch say1"><div><span class="n">Don't take my word for it</span><h2>From people who've worked with me</h2></div><div><h3>Managers</h3><figure><blockquote class="full">“Amith is very talented … can easily capture the functional expectations and brings multiple UX and related UI prototypes to the table … understanding the whole functionality expected, not just making a design.”</blockquote><figcaption><b>Krishna Sumanth Yarlagadda</b>Senior Product Manager, Siemens<br>Managed Amith directly, 2023</figcaption></figure><figure><blockquote class="full">“He goes above and beyond to ensure that clients' needs are met and exceeded, no matter how challenging they are.”</blockquote><figcaption><b>Bishwajeet Urma</b>User Experience Lead<br>Managed Amith directly</figcaption></figure></div></section>
-<section class="says">${SAYS.map(([h,l])=>`<h3>${h}</h3><div class="sg">${l.map(q=>`<figure><blockquote>“${q[0]}”</blockquote><figcaption><b>${q[1]}</b>${q[2]}</figcaption></figure>`).join('')}</div>`).join('')}</section>`;
+<section class="ch say1"><div><span class="n">Don't take my word for it</span><h2>From people who've worked with me</h2></div><div><h3>Clients</h3><figure><blockquote class="full">“Amith is very talented … can easily capture the functional expectations and brings multiple UX and related UI prototypes to the table … understanding the whole functionality expected, not just making a design.”</blockquote><figcaption><b>Krishna Sumanth Yarlagadda</b>Senior Product Manager, Siemens<br>Client, 2023</figcaption></figure></div></section>
+<section class="says">${SAYS.map(([h,l])=>`${h&&`<h3>${h}</h3>`}<div class="sg${l.length===3?" three":""}">${l.map(q=>`<figure><blockquote>“${q[0]}”</blockquote><figcaption><b>${q[1]}</b>${q[2]}</figcaption></figure>`).join('')}</div>`).join('')}</section>`;
 
 // resume
 const JOBS=[
