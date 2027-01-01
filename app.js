@@ -139,7 +139,7 @@ const clock=()=>$('#clock').textContent='Bengaluru, '+new Date().toLocaleTimeStr
 let spy=[];
 const tryit=p=>p.try?`<div class="tryit"><a class="btn" href="${p.try}" target="_blank" rel="noopener">Try the prototype ↗</a><span>Sample project inside. To use the AI, sign in to Claude.</span></div>`:p.gh?`<div class="tryit"><a class="btn" href="${p.gh}" target="_blank" rel="noopener">See it on GitHub ↗</a><span>Free and open source.</span></div>`:p.live?`<div class="tryit"><a class="btn" href="${p.live}" target="_blank" rel="noopener">See it live ↗</a><span>Students know it as Xcelerator.</span></div>`:'';
 function drawCase(k){const p=P[k],i=LIVE.indexOf(k),S=[['Quick look'],...p.s,['The result'],['What I learned']],nx=ORDER.filter(x=>x!==k);
-$('#v-case').innerHTML=`<div class="chd"><a class="bk" href="#work">← Work &nbsp; <span class="n">(0${i+1} of 0${LIVE.length})</span></a><h1>${p.t}</h1><p class="sub">${p.sub}</p>${tags(p.tags)}${tryit(p)}<div class="qk"><span>Short on time? See it in four pictures.</span><button class="btn">Quick version</button></div></div><div class="meta"><dl><div><dt>When</dt><dd>${p.time}</dd></div><div><dt>My role</dt><dd>${p.role}</dd></div><div><dt>Tools</dt><dd>${p.tools}</dd></div></dl></div>
+$('#v-case').innerHTML=`<div class="chd"><a class="bk" href="#work">← Work &nbsp; <span class="n">(0${i+1} of 0${LIVE.length})</span></a><h1>${p.t}</h1><p class="sub">${p.sub}</p>${tags(p.tags)}${tryit(p)}<div class="qk"><span>Short on time? See it in a few pictures.</span><button class="btn">Quick version</button></div></div><div class="meta"><dl><div><dt>When</dt><dd>${p.time}</dd></div><div><dt>My role</dt><dd>${p.role}</dd></div><div><dt>Tools</dt><dd>${p.tools}</dd></div></dl></div>
 <div class="cs"><aside class="toc"><div><span class="n">Contents</span>${S.map((s,j)=>`<button data-j="s${j}">${s[0]}</button>`).join('')}<div class="o"><span class="n">Case studies</span>${LIVE.map(x=>`<a href="#case-${x}" class="${x===k?'on':''}">${P[x].t}</a>`).join('')}</div></div></aside>
 <div class="body"><section id="s0"><h2>Quick look</h2><div class="sl" tabindex="0" aria-label="Quick look">${p.tl.map(t=>`<div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('')}</div><div class="slb"><span class="n">1 of ${p.tl.length}</span><div class="ar"><button aria-label="Previous">←</button><button aria-label="Next">→</button></div></div></section>
 <div class="shot">${film(k).replace(/^<a /,'<div ').replace(/a>$/,'div>').replace(/ href="[^"]*"/,'').replace(/aria-label="[^"]*"/,`role="img" aria-label="${p.alt}"`)}</div>
@@ -151,11 +151,27 @@ const v=$('#v-case');addFilms(v);slider($('.sl',v),$$('.slb button',v),n=>$('.sl
 $('.qk button',v).onclick=()=>quick(QV[k]());spy=$$('.toc button',v).map(b=>[b,$('#'+b.dataset.j)])}
 
 // quick version
-const Q=$('#quick');let qi=0,ql=[],qf;const qd=()=>{$('.ql',Q).textContent=ql[qi][0];$('.qp',Q).innerHTML=ql[qi][1];$('.qb',Q).classList.toggle('num',!!$('.qn',Q));$('.bars',Q).innerHTML=ql.map((_,i)=>`<i class="${i<=qi?'d':''}"></i>`).join('');const [a,b]=$$('.nv button',Q);a.style.visibility=qi?'':'hidden';b.textContent=qi===ql.length-1?'Done':'Next'};
+const Q=$('#quick'),[qB,qN,qA]=$$('.nv button',Q);let qi=0,ql=[],qf,qr=0;
+// the films: how long, then each picture's moment, the camera, the pointer, its clicks, when it shows, and which picture is written in line by line
+const QM={
+write:[6.4,[0,1.25,2.4,3.7],[[.2,1,.5,.5],[.9,1.45,.7,.35],[2.2,1.45,.7,.35],[2.8,1,.5,.5]],[[.2,.85,.75],[1,.653,.272],[1.35,.653,.272],[2,.6,.508]],[1.2,2.3],[.2,2.7],3,1.5],
+hard:[5.6,[0,1.3,2.9],[[.4,1,.5,.5],[1.1,1.5,.3,.68],[2.9,1.5,.3,.6],[3.7,1,.5,.5]],[[.2,.5,.95],[1,.128,.814],[1.5,.128,.814],[2.3,.2,.577]],[1.2,2.7],[.2,3.2],2,1.2],
+keep:[5.4,[0,1.9],[[.4,1,.5,.5],[1.3,1.6,.75,.25],[3.6,1.6,.75,.25],[4.5,1,.5,.5]],[[.4,.75,.8],[1.6,.529,.05]],[1.85],[.4,3]]};
+const qshow=(m,t)=>{const [,S,C,M,T,V,w,wd]=QM[m.dataset.q],g=m.g||(m.g={i:$$('.rc img',m),c:$('.rc',m),cu:$('.cu',m),rp:$('.rp',m)});
+g.i.forEach((e,i)=>{e.style.opacity=i===w?+(t>=S[i]):i?c01((t-S[i])/.18):1;if(i===w)e.style.clipPath=`inset(0 0 ${100-100*E(t,S[i],S[i]+wd)}% 0)`});
+point(g,t,look(g.c,path(t,C))(...path(t,M)),E(t,V[0],V[0]+.3)*(1-E(t,V[1]-.3,V[1])),T)};
+// each film plays once, rests on the full screen, and can be played again
+const qplay=()=>{const m=$('.qm',Q),id=++qr;qA.hidden=true;if(!m)return;const L=QM[m.dataset.q][0];if(still)return qshow(m,L);qshow(m,0);let l=0,t=0;const f=n=>{if(id!==qr||!Q.classList.contains('on'))return;if(l)t+=Math.min(.1,(n-l)/1000);l=n;qshow(m,Math.min(t,L));t<L?requestAnimationFrame(f):qA.hidden=false};Promise.all($$('img',m).map(i=>i.decode().catch(()=>{}))).then(()=>requestAnimationFrame(f))};
+const qd=()=>{const s=ql[qi],z=qi===ql.length-1;$('.ql',Q).innerHTML=`<p>${s[0]}</p>${s[2]?`<small>${s[2]}</small>`:''}`;$('.qp',Q).innerHTML=s[1];$('.qb',Q).classList.toggle('num',!!$('.qn',Q));$('.bars',Q).innerHTML=ql.map((_,i)=>`<i class="${i<=qi?'d':''}"></i>`).join('');if(!qi&&document.activeElement===qB)qN.focus();qB.disabled=!qi;qN.classList.toggle('end',z);qN.setAttribute('aria-label',z?'Done':'Next');qplay()};
+qA.onclick=()=>{qN.focus();qplay()};
 const qc=()=>{Q.classList.remove('on');document.body.style.overflow='';qf&&qf.focus({preventScroll:true})},qn=d=>{if(qi+d>=ql.length)return qc();qi=Math.max(0,qi+d);qd()};
-function quick(l){qf=document.activeElement;ql=l;qi=0;qd();Q.classList.add('on');document.body.style.overflow='hidden';$$('.nv button',Q)[1].focus()}
-let qx=0;Q.addEventListener('touchstart',e=>qx=e.touches[0].clientX,{passive:true});Q.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-qx;if(Math.abs(d)>50&&(d<0||qi))qn(d<0?1:-1)});$('.x',Q).onclick=qc;$$('.nv button',Q).forEach((b,i)=>b.onclick=()=>qn(i?1:-1));
-addEventListener('keydown',e=>{if(!Q.classList.contains('on'))return;if(e.key==='Escape')qc();if(e.key==='ArrowRight')qn(1);if(e.key==='ArrowLeft')qn(-1);if(e.key==='Tab'){const f=$$('button',Q).filter(b=>b.style.visibility!=='hidden'),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+function quick(l){qf=document.activeElement;ql=l;qi=0;Q.classList.add('on');qd();document.body.style.overflow='hidden';qN.focus()}
+let qx=0;Q.addEventListener('touchstart',e=>qx=e.touches[0].clientX,{passive:true});Q.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-qx;if(Math.abs(d)>50&&(d<0||qi))qn(d<0?1:-1)});$('.x',Q).onclick=qc;[qB,qN].forEach((b,i)=>b.onclick=()=>qn(i?1:-1));
+addEventListener('keydown',e=>{if(!Q.classList.contains('on'))return;if(e.key==='Escape')qc();if(e.key==='ArrowRight')qn(1);if(e.key==='ArrowLeft')qn(-1);if(e.key==='Tab'){const f=$$('button',Q).filter(b=>!b.disabled&&!b.hidden),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+
+// shown inside another page (Framer), the frame can be taller than the phone's screen: find how much is cut off, and lift the menu and controls above it, and above Framer's badge
+if(self!==top){const H=document.documentElement,e=document.body.appendChild(document.createElement('i')),fr=/framer/.test([...(location.ancestorOrigins||[]),document.referrer].join()),ios=fr&&/iP(hone|od)/.test(navigator.userAgent);e.style.cssText='position:fixed;inset:0;pointer-events:none;visibility:hidden';H.classList.add('emb');if(fr)H.style.setProperty('--bdg','58px');
+const set=c=>H.style.setProperty('--cut',Math.min(200,c||(ios?100:0))+'px');set(0);new IntersectionObserver(r=>{const x=r[r.length-1];if(x.intersectionRatio>.5)set(Math.round(x.boundingClientRect.bottom-x.intersectionRect.bottom))},{threshold:Array.from({length:101},(_,i)=>i/100)}).observe(e)}
 
 // reveals and counting
 const count=el=>{const [n,s='']=el.dataset.c.split('|'),N=+n;if(still||el.done)return;el.done=1;const w=el.textContent,t0=performance.now();el.style.minWidth=el.offsetWidth+'px';const f=t=>{const k=Math.min(1,(t-t0)/1100),e=1-(1-k)**3;el.textContent=k<1?Math.round(N*e).toLocaleString('en-US')+s:w;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
