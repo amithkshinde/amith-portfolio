@@ -187,9 +187,13 @@ const count=el=>{const [n,s='']=el.dataset.c.split('|'),N=+n;if(still||el.done)r
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.dataset.c?count(e.target):e.target.classList.add('in')}),{threshold:.2});
 const watch=()=>$$('.view.on .rv:not(.in),.view.on [data-c]').forEach(e=>io.observe(e));
 
+// visits: Vercel Web Analytics, one page view per screen, on the live site only
+const LV=location.hostname==='amith-portfolio-zeta.vercel.app';
+function seen(h){if(!LV)return;(window.va=window.va||function(...a){(window.vaq=window.vaq||[]).push(a)})('pageview',{path:h==='home'?'/':'/'+h})}
+if(LV){const s=document.createElement('script');s.defer=true;s.src='/_vercel/insights/script.js';s.dataset.disableAutoTrack='1';document.head.append(s)}
 // routes
 const views=['home','work','story','resume'];let cur='';
-function route(){let h=location.hash.slice(1);if(h==='top')return;const k=h.startsWith('case-')&&LIVE.includes(h.slice(5))?h.slice(5):'';if(!k&&!views.includes(h))h='home';if(h===cur)return;cur=h;if(k)drawCase(k);else spy=[];
+function route(){let h=location.hash.slice(1);if(h==='top')return;const k=h.startsWith('case-')&&LIVE.includes(h.slice(5))?h.slice(5):'';if(!k&&!views.includes(h))h='home';if(h===cur)return;cur=h;seen(h);if(k)drawCase(k);else spy=[];
 $$('.view').forEach(v=>v.classList.toggle('on',v.id===(k?'v-case':'v-'+h)));const t=k?'work':h;$$('nav.pill a').forEach(a=>{const on=a.hash==='#'+t;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});pill();scrollTo(0,0);watch();onS();if(h==='home')terrain()}
 function pill(){const a=$('nav.pill a.on'),s=$('nav.pill span');if(a){s.style.width=a.offsetWidth+'px';s.style.transform=`translateX(${a.offsetLeft}px)`}}
 document.addEventListener('click',e=>{const j=e.target.closest('[data-j]');if(j)return $('#'+j.dataset.j).scrollIntoView({behavior:still?'auto':'smooth'});const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();if(a.hash==='#top')return scrollTo({top:0,behavior:still?'auto':'smooth'});if(a.hash.slice(1)===cur)return scrollTo({top:0,behavior:still?'auto':'smooth'});location.hash=a.hash});
